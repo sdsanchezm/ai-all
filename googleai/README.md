@@ -1,5 +1,71 @@
 # Google AI documentation
 
+Shared **agents** for Gemini CLI and Google Antigravity, plus notes on Agent Skills and Gemini Code Assist Enterprise.
+
+## Included agents
+
+Three senior engineering agents, adapted per runtime:
+
+```text
+googleai/
+├── gemini/agents/                         # → copy into .gemini/agents/
+│   ├── senior-full-stack-developer.md
+│   ├── senior-front-end-developer.md
+│   └── senior-back-end-developer.md
+└── antigravity/agents/                    # → copy into .agents/agents/
+    ├── senior-full-stack-developer/agent.md
+    ├── senior-front-end-developer/agent.md
+    └── senior-back-end-developer/agent.md
+```
+
+| Agent | Use when |
+|-------|----------|
+| `senior-full-stack-developer` | End-to-end features spanning UI + API |
+| `senior-front-end-developer` | UI, components, a11y, client performance |
+| `senior-back-end-developer` | APIs, services, auth, data layer |
+
+### Install — Gemini CLI
+
+Agents are flat `.md` files under `.gemini/agents/` (project) or `~/.gemini/agents/` (user).
+
+```bash
+mkdir -p .gemini/agents
+cp /path/to/ai-all/googleai/gemini/agents/*.md .gemini/agents/
+```
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force -Path .gemini\agents
+Copy-Item -Force path\to\ai-all\googleai\gemini\agents\*.md .gemini\agents\
+```
+
+Invoke with `@senior-front-end-developer` (or the other agent names) at the start of a prompt. Frontmatter uses Gemini tool names (`read_file`, `write_file`, `replace`, `run_shell_command`, …).
+
+### Install — Antigravity
+
+Agents live as `.agents/agents/<name>/agent.md` (project) or `~/.gemini/config/agents/<name>/agent.md` (global).
+
+```bash
+mkdir -p .agents/agents
+cp -r /path/to/ai-all/googleai/antigravity/agents/* .agents/agents/
+```
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force -Path .agents\agents
+Copy-Item -Recurse -Force path\to\ai-all\googleai\antigravity\agents\* .agents\agents\
+```
+
+Select them in `/agents`, or let the planner delegate via `invoke_subagent`. Frontmatter uses Antigravity fields (`mainAgent`, `subagent`, `model`, `commandExecutionPolicy`) and tool names (`read_file`, `edit_file`, `write_file`, `run_command`).
+
+Docs: [Gemini CLI subagents](https://geminicli.com/docs/core/subagents/) · [Antigravity custom subagents](https://antigravity.google/docs/subagents/)
+
+---
+
+## Agent Skills (project workflows)
+
 To bring Google AI agents, project-folder context, and modular **Agent Skills** directly into your workspace, you can configure your repository using the open **Agent Skills standard** (supported by Google's development platforms and developer tooling).
 
 An agent skill is a structured directory layout that teaches an AI coding agent your custom workflows, preferred SDK versions, and architecture rules without clogging its context window.

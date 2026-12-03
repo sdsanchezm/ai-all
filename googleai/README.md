@@ -24,9 +24,32 @@ googleai/
 | `senior-front-end-developer` | UI, components, a11y, client performance |
 | `senior-back-end-developer` | APIs, services, auth, data layer |
 
-### Install — Gemini CLI
+### Where to paste for active use
 
-Agents are flat `.md` files under `.gemini/agents/` (project) or `~/.gemini/agents/` (user).
+Paste (or copy) files from this repo into the discovery paths below. Until they sit in one of these folders, Gemini / Antigravity will **not** load them.
+
+#### Gemini CLI
+
+| Scope | Paste destination |
+|-------|-------------------|
+| **This project only** | `<your-repo>/.gemini/agents/` |
+| **All projects (user)** | `~/.gemini/agents/` (Windows: `%USERPROFILE%\.gemini\agents\`) |
+
+Exact targets after paste:
+
+```text
+.gemini/agents/senior-full-stack-developer.md
+.gemini/agents/senior-front-end-developer.md
+.gemini/agents/senior-back-end-developer.md
+```
+
+Source → destination:
+
+| From `ai-all` | Paste into project as |
+|---------------|------------------------|
+| `googleai/gemini/agents/senior-full-stack-developer.md` | `.gemini/agents/senior-full-stack-developer.md` |
+| `googleai/gemini/agents/senior-front-end-developer.md` | `.gemini/agents/senior-front-end-developer.md` |
+| `googleai/gemini/agents/senior-back-end-developer.md` | `.gemini/agents/senior-back-end-developer.md` |
 
 ```bash
 mkdir -p .gemini/agents
@@ -40,11 +63,30 @@ New-Item -ItemType Directory -Force -Path .gemini\agents
 Copy-Item -Force path\to\ai-all\googleai\gemini\agents\*.md .gemini\agents\
 ```
 
-Invoke with `@senior-front-end-developer` (or the other agent names) at the start of a prompt. Frontmatter uses Gemini tool names (`read_file`, `write_file`, `replace`, `run_shell_command`, …).
+**Activate / call:** start a prompt with `@senior-full-stack-developer`, `@senior-front-end-developer`, or `@senior-back-end-developer`. Trust the folder if Gemini CLI asks.
 
-### Install — Antigravity
+#### Antigravity
 
-Agents live as `.agents/agents/<name>/agent.md` (project) or `~/.gemini/config/agents/<name>/agent.md` (global).
+| Scope | Paste destination |
+|-------|-------------------|
+| **This project only** | `<your-repo>/.agents/agents/<agent-name>/agent.md` |
+| **All projects (global)** | `~/.gemini/config/agents/<agent-name>/agent.md` (Windows: `%USERPROFILE%\.gemini\config\agents\…`) |
+
+Exact targets after paste:
+
+```text
+.agents/agents/senior-full-stack-developer/agent.md
+.agents/agents/senior-front-end-developer/agent.md
+.agents/agents/senior-back-end-developer/agent.md
+```
+
+Source → destination:
+
+| From `ai-all` | Paste into project as |
+|---------------|------------------------|
+| `googleai/antigravity/agents/senior-full-stack-developer/agent.md` | `.agents/agents/senior-full-stack-developer/agent.md` |
+| `googleai/antigravity/agents/senior-front-end-developer/agent.md` | `.agents/agents/senior-front-end-developer/agent.md` |
+| `googleai/antigravity/agents/senior-back-end-developer/agent.md` | `.agents/agents/senior-back-end-developer/agent.md` |
 
 ```bash
 mkdir -p .agents/agents
@@ -58,7 +100,7 @@ New-Item -ItemType Directory -Force -Path .agents\agents
 Copy-Item -Recurse -Force path\to\ai-all\googleai\antigravity\agents\* .agents\agents\
 ```
 
-Select them in `/agents`, or let the planner delegate via `invoke_subagent`. Frontmatter uses Antigravity fields (`mainAgent`, `subagent`, `model`, `commandExecutionPolicy`) and tool names (`read_file`, `edit_file`, `write_file`, `run_command`).
+**Activate / call:** open `/agents` and select the agent, mention it in chat, or let the planner delegate with `invoke_subagent`.
 
 Docs: [Gemini CLI subagents](https://geminicli.com/docs/core/subagents/) · [Antigravity custom subagents](https://antigravity.google/docs/subagents/)
 

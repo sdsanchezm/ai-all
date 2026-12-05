@@ -2,7 +2,7 @@
 
 Shared Cursor guidance — **rules**, **skills**, and **agents** — versioned here under `cursor/` and copied into each project's `.cursor/` folder.
 
-## What's in this repo
+## What is included in this repo
 
 ```
 cursor/
